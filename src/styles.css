@@ -1,0 +1,105 @@
+/**
+ * React Dev Overlay - Styles
+ *
+ * Import this CSS file in your app:
+ * import '@novalabs/react-dev-overlay/styles.css'
+ *
+ * Or copy these styles to your own CSS file.
+ */
+
+/* CSS Custom Properties - Override these to customize colors */
+:root {
+  /* Change type colors */
+  --dev-overlay-added: #23a55a;
+  --dev-overlay-added-glow: rgba(35, 165, 90, 0.6);
+  --dev-overlay-modified: #5865F2;
+  --dev-overlay-modified-glow: rgba(88, 101, 242, 0.6);
+  --dev-overlay-fixed: #FEE75C;
+  --dev-overlay-fixed-glow: rgba(254, 231, 92, 0.6);
+
+  /* UI colors */
+  --dev-overlay-accent: #00e5ff;
+  --dev-overlay-bg: #1a1a1a;
+  --dev-overlay-secondary: #222222;
+  --dev-overlay-input: #2a2a2a;
+  --dev-overlay-border: rgba(255, 255, 255, 0.1);
+  --dev-overlay-text: #ffffff;
+  --dev-overlay-text-muted: #888888;
+  --dev-overlay-text-subtle: #555555;
+}
+
+/* Light theme override example */
+/*
+[data-theme="light"] {
+  --dev-overlay-bg: #f5f5f5;
+  --dev-overlay-secondary: #e5e5e5;
+  --dev-overlay-input: #d5d5d5;
+  --dev-overlay-border: rgba(0, 0, 0, 0.1);
+  --dev-overlay-text: #1a1a1a;
+  --dev-overlay-text-muted: #666666;
+  --dev-overlay-text-subtle: #999999;
+}
+*/
+
+/* Spinning border animation */
+@keyframes dev-overlay-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dev-overlay-border-spin {
+  animation: dev-overlay-border-spin 2s linear infinite;
+}
+
+/* Pulse animation for status indicator */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Glow pulse effect */
+@keyframes dev-overlay-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 5px var(--dev-overlay-accent),
+      0 0 10px rgba(0, 229, 255, 0.3),
+      0 0 15px rgba(0, 229, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 10px var(--dev-overlay-accent),
+      0 0 20px rgba(0, 229, 255, 0.4),
+      0 0 30px rgba(0, 229, 255, 0.2);
+  }
+}
+
+.dev-overlay-glow-pulse {
+  animation: dev-overlay-glow-pulse 2s ease-in-out infinite;
+}
+
+/* Scrollbar styling for the panel */
+.dev-overlay-panel::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dev-overlay-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dev-overlay-panel::-webkit-scrollbar-thumb {
+  background: var(--dev-overlay-border);
+  border-radius: 9999px;
+}
+
+.dev-overlay-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--dev-overlay-text-subtle);
+}
